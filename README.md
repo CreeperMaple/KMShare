@@ -5,7 +5,7 @@
 ## 使用
 
 1. 打開 Windows 藍牙。
-2. 雙擊 `dist\KMShare.exe`（不需要安裝 Python，可以直接複製給別人用），或從原始碼執行 `KMShare.pyw`。
+2. 到 [Releases](https://github.com/CreeperMaple/KMShare/releases/latest) 下載 `KMShare.exe` 雙擊執行（不需要安裝 Python），或從原始碼執行 `KMShare.pyw`（需要 Python 3.10 和 `requirements.txt` 的套件）。
 3. 第一次使用：iPad「設定 > 藍牙」點選這台電腦的名稱配對。之後開程式就會自動連上。
 4. 切到 iPad：`Alt+Tab` 選「iPad」（就像切到其他視窗；工作列上也有「iPad」可以點），
    或滑鼠往設定的邊緣（預設右邊）推出螢幕。
