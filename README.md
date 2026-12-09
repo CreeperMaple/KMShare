@@ -70,3 +70,7 @@ python -m pytest tests
 - `kmshare/i18n.py`：介面的中英文文字
 - `spikes/`：一開始的可行性測試（可刪）
 - 設計文件：`docs/specs/2026-12-09-pc-ipad-input-sharing-design.md`
+
+## 授權
+
+[MIT](LICENSE)：可以自由使用、修改和再發布，請保留版權聲明。程式照現狀提供，不附任何保證。

@@ -70,3 +70,7 @@ python -m pytest tests
 - `kmshare/i18n.py`: interface text in Chinese and English
 - `spikes/`: early feasibility tests (can be deleted)
 - Design document (Chinese): `docs/specs/2026-12-09-pc-ipad-input-sharing-design.md`
+
+## License
+
+[MIT](LICENSE): free to use, modify and redistribute; keep the copyright notice. Provided as is, without warranty.
