@@ -2,7 +2,9 @@
 
 # KMShare
 
-Use the keyboard and mouse plugged into your Windows PC to control an iPad as well. No extra hardware: the program makes Windows act as a Bluetooth keyboard + mouse for the iPad.
+Use the keyboard and mouse plugged into your Windows PC to also control a tablet or phone, switching with `Alt+Tab` as if it were another window. No extra hardware: the program makes Windows act as a standard Bluetooth keyboard + mouse.
+
+**Devices:** iPad (tested). iPhone and Android tablets and phones also support Bluetooth keyboards and mice, so they should work, but haven't been tested yet; on iPhone, turn on AssistiveTouch first or no pointer appears.
 
 <h2 align="center">
   <a href="https://github.com/CreeperMaple/KMShare/releases/latest/download/KMShare.exe">⬇ Download KMShare.exe</a>
@@ -15,19 +17,19 @@ Use the keyboard and mouse plugged into your Windows PC to control an iPad as we
 
 1. Turn on Bluetooth on the PC.
 2. Double-click the downloaded `KMShare.exe`. You can also run `KMShare.pyw` from source (needs Python 3.10 and the packages in `requirements.txt`).
-3. First time: on the iPad, open Settings > Bluetooth and pick this PC's name to pair. After that it reconnects whenever the program is open.
-4. Switch to the iPad: `Alt+Tab` to the "iPad" window (just like switching to any other window; it is on the taskbar too),
+3. First time: open the tablet's or phone's Bluetooth settings (on iPad: Settings > Bluetooth) and pick this PC's name to pair. After that it reconnects whenever the program is open.
+4. Switch to the device: `Alt+Tab` to the window named after it, e.g. "iPad" (just like switching to any other window; it is on the taskbar too),
    or push the mouse off the chosen screen edge (right by default).
-5. Back to the PC: press `Alt+Tab` on the iPad (it carries on as Windows' normal Alt+Tab; release Alt to land on the previous window),
+5. Back to the PC: press `Alt+Tab` on the device (it carries on as Windows' normal Alt+Tab; release Alt to land on the previous window),
    or press the hotkey (`Ctrl+Alt+←` by default).
-6. On/off hotkey (`Ctrl+Alt+K` by default) turns the whole thing on or off at any time (turning it off while on the iPad brings you straight back to the PC).
+6. On/off hotkey (`Ctrl+Alt+K` by default) turns the whole thing on or off at any time (turning it off while on the device brings you straight back to the PC).
 7. Closing the window ends the program.
 
 In the window you can set: sharing on/off, switching at the screen edge (off entirely, or which edge), the back-to-PC hotkey, the on/off hotkey (click the button, then press the new combination) and the device cursor speed (0.05–3.0). Settings are stored in `settings.json`: in `%APPDATA%\KMShare\` when running the exe (the `kmshare.log` log file is there too), or in the project folder when running from source.
 
 ### Device cursor speed
 While on the device, the program reads the mouse's raw movement, so Windows' "pointer speed" and "Enhance pointer precision" have no effect;
-the movement only goes through the iPad's own acceleration, once (the same as a mouse connected to the iPad directly). Speed 1.0 = a mouse connected straight to the iPad.
+the movement only goes through the device's own acceleration, once (the same as a mouse connected to the device directly). Speed 1.0 = a mouse connected straight to the device.
 You can also adjust it on the iPad under Settings > Accessibility > Pointer Control > Tracking Speed.
 
 ## Key mapping and limitations
@@ -36,12 +38,12 @@ You can also adjust it on the iPad under Settings > Accessibility > Pointer Cont
 - "Help" at the bottom right has pairing steps, everyday use and troubleshooting (filled in with your actual computer name and hotkeys). It opens on its own at startup until a device has connected once.
 - The interface and Alt+Tab show the connected device's Bluetooth name (e.g. "John's iPad"), remembered in settings.json.
 - Win key = Cmd on the iPad, Alt = Option. App switching on the iPad is `Win+Tab` (= Cmd+Tab).
-- The "iPad" window is transparent and can't be clicked; it only appears in Alt+Tab and on the taskbar, and only while the iPad is connected and sharing is on.
-- If the iPad disconnects, sharing is turned off or the program closes, control always returns to the PC.
-- System-reserved combinations such as `Ctrl+Alt+Del` can't be sent to the iPad.
+- The device's window in Alt+Tab is transparent and can't be clicked; it only appears in Alt+Tab and on the taskbar, and only while the device is connected and sharing is on.
+- If the device disconnects, sharing is turned off or the program closes, control always returns to the PC.
+- System-reserved combinations such as `Ctrl+Alt+Del` can't be sent to the device.
 - Input may not be captured while the foreground window is running as administrator (a Windows permission limit).
 - No shared clipboard and no drag-and-drop of files.
-- Pointing devices that report absolute positions, such as drawing tablets or Remote Desktop, can't move the iPad pointer (only ordinary mice/touchpads with relative movement are supported).
+- Pointing devices that report absolute positions, such as drawing tablets or Remote Desktop, can't move the device's pointer (only ordinary mice/touchpads with relative movement are supported).
 - Error log: `kmshare.log`.
 
 ## Development
@@ -63,7 +65,7 @@ python -m pytest tests
 - `kmshare/switcher.py`: the switching state machine (pure logic, tested)
 - `kmshare/winhook.py`: Windows low-level hooks, screen geometry
 - `kmshare/ble_hid.py`: the BLE HID peripheral and report sending
-- `kmshare/ipad_window.py`: the "iPad" window in Alt+Tab, focus hand-off
+- `kmshare/ipad_window.py`: the device's window in Alt+Tab, focus hand-off
 - `kmshare/app.py`: the tkinter window
 - `kmshare/i18n.py`: interface text in Chinese and English
 - `spikes/`: early feasibility tests (can be deleted)

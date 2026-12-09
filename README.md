@@ -2,7 +2,9 @@
 
 # 鍵鼠共享（KMShare）
 
-用接在 Windows 電腦上的鍵盤滑鼠，同時操作 iPad。不需要額外硬體：程式讓 Windows 透過藍牙扮演一組「藍牙鍵盤+滑鼠」給 iPad。
+用接在 Windows 電腦上的鍵盤滑鼠，同時操作平板或手機，像多一個螢幕一樣用 `Alt+Tab` 切換。不需要額外硬體：程式讓 Windows 透過藍牙扮演一組標準的「藍牙鍵盤+滑鼠」。
+
+**支援的裝置：** iPad（已實測）。iPhone、Android 平板和手機也支援藍牙鍵盤滑鼠，理論上可用，但尚未實測；iPhone 需要先開啟「輔助觸控」才會出現游標。
 
 <h2 align="center">
   <a href="https://github.com/CreeperMaple/KMShare/releases/latest/download/KMShare.exe">⬇ 下載 KMShare.exe</a>
@@ -15,19 +17,19 @@
 
 1. 打開 Windows 藍牙。
 2. 雙擊下載的 `KMShare.exe`。也可以從原始碼執行 `KMShare.pyw`（需要 Python 3.10 和 `requirements.txt` 的套件）。
-3. 第一次使用：iPad「設定 > 藍牙」點選這台電腦的名稱配對。之後開程式就會自動連上。
-4. 切到 iPad：`Alt+Tab` 選「iPad」（就像切到其他視窗；工作列上也有「iPad」可以點），
+3. 第一次使用：在平板或手機的藍牙設定裡（iPad 是「設定 > 藍牙」）點選這台電腦的名稱配對。之後開程式就會自動連上。
+4. 切到裝置：`Alt+Tab` 選以裝置名稱命名的視窗，例如「iPad」（就像切到其他視窗；工作列上也點得到），
    或滑鼠往設定的邊緣（預設右邊）推出螢幕。
-5. 回到電腦：在 iPad 上按 `Alt+Tab`（接著就是 Windows 平常的 Alt+Tab，放開 Alt 回到上一個視窗），
+5. 回到電腦：在裝置上按 `Alt+Tab`（接著就是 Windows 平常的 Alt+Tab，放開 Alt 回到上一個視窗），
    或按熱鍵（預設 `Ctrl+Alt+←`）。
-6. 總開關熱鍵（預設 `Ctrl+Alt+K`）→ 隨時開/關整個功能（在 iPad 上關閉會直接回到電腦）。
+6. 總開關熱鍵（預設 `Ctrl+Alt+K`）→ 隨時開/關整個功能（在裝置上關閉會直接回到電腦）。
 7. 關閉視窗即結束。
 
-視窗內可以設定：總開關、推邊緣切換（可整個關掉，或選上下左右哪一邊）、切回熱鍵、總開關熱鍵（點按鈕後按下新組合）、iPad 游標速度（0.05–3.0）。設定存在 `settings.json`：從 exe 執行時在 `%APPDATA%\KMShare\`（紀錄檔 `kmshare.log` 也在這裡），從原始碼執行時在專案資料夾。
+視窗內可以設定：總開關、推邊緣切換（可整個關掉，或選上下左右哪一邊）、切回熱鍵、總開關熱鍵（點按鈕後按下新組合）、裝置游標速度（0.05–3.0）。設定存在 `settings.json`：從 exe 執行時在 `%APPDATA%\KMShare\`（紀錄檔 `kmshare.log` 也在這裡），從原始碼執行時在專案資料夾。
 
 ### 裝置游標速度
 切到裝置後讀的是滑鼠「原始移動量」，不受 Windows 的「指標速度」和「增強指標的準確性」影響，
-只會經過 iPad 自己的加速一次（跟滑鼠直接連 iPad 一樣）。速度 1.0 = 滑鼠直連 iPad 的速度；
+只會經過裝置自己的加速一次（跟滑鼠直接連裝置一樣）。速度 1.0 = 滑鼠直連裝置的速度；
 也可以用 iPad「設定 > 輔助使用 > 指標控制 > 追蹤速度」調整。
 
 ## 對應與限制
@@ -36,12 +38,12 @@
 - 視窗右下角的「使用說明」有配對步驟、日常操作和常見問題（內容會帶入實際的電腦名稱和熱鍵）；從沒連過裝置時，啟動會自動打開。
 - 介面和 Alt+Tab 裡顯示的是連線裝置在藍牙裡的名稱（例如「小明的 iPad」），會記在 settings.json。
 - Win 鍵 = iPad 的 Cmd，Alt = Option。iPad 的切換 App 是 `Win+Tab`（= Cmd+Tab）。
-- 「iPad」視窗是透明、點不到的，只出現在 Alt+Tab 和工作列；iPad 已連線且總開關開啟時才會出現。
-- iPad 斷線、關掉總開關或關閉程式時，一定會自動回到電腦。
-- `Ctrl+Alt+Del` 等系統保留組合鍵無法轉給 iPad。
+- Alt+Tab 裡的裝置視窗是透明、點不到的，只出現在 Alt+Tab 和工作列；裝置已連線且總開關開啟時才會出現。
+- 裝置斷線、關掉總開關或關閉程式時，一定會自動回到電腦。
+- `Ctrl+Alt+Del` 等系統保留組合鍵無法轉給裝置。
 - 前景是「以系統管理員執行」的視窗時，可能攔不到輸入（Windows 權限限制）。
 - 不支援剪貼簿互通、拖放檔案。
-- 繪圖板、遠端桌面這類「絕對座標」的指標裝置無法控制 iPad 游標（只支援一般滑鼠/觸控板的相對移動）。
+- 繪圖板、遠端桌面這類「絕對座標」的指標裝置無法控制裝置的游標（只支援一般滑鼠/觸控板的相對移動）。
 - 錯誤紀錄：`kmshare.log`。
 
 ## 開發
@@ -63,7 +65,7 @@ python -m pytest tests
 - `kmshare/switcher.py`：切換狀態機（純邏輯，有測試）
 - `kmshare/winhook.py`：Windows 低階 hook、螢幕幾何
 - `kmshare/ble_hid.py`：BLE HID 周邊與 report 發送
-- `kmshare/ipad_window.py`：Alt+Tab 裡的「iPad」視窗、焦點交接
+- `kmshare/ipad_window.py`：Alt+Tab 裡的裝置視窗、焦點交接
 - `kmshare/app.py`：tkinter 視窗
 - `kmshare/i18n.py`：介面的中英文文字
 - `spikes/`：一開始的可行性測試（可刪）
