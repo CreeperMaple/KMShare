@@ -1,0 +1,11 @@
+# personal state, written at run time
+settings.json
+kmshare.log
+
+# build output (the exe is attached to GitHub Releases instead)
+build/
+dist/
+
+__pycache__/
+*.pyc
+.pytest_cache/
