@@ -71,6 +71,13 @@ python -m pytest tests
 - `spikes/`: early feasibility tests (can be deleted)
 - Design document (Chinese): `docs/specs/2026-12-09-pc-ipad-input-sharing-design.md`
 
+## More from the author
+
+### [Cube Arcade](https://cubearcade.net)
+
+A room hosting and player community platform for Minecraft Bedrock and Java Edition, for Windows and Android; on iPhone and iPad, add the website to the Home Screen.
+→ [Website](https://cubearcade.net) · [Download](https://github.com/CreeperMaple/cubearcade-releases)
+
 ## License
 
 [MIT](LICENSE): free to use, modify and redistribute; keep the copyright notice. Provided as is, without warranty.

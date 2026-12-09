@@ -1,10 +1,13 @@
 """The "使用說明" window: setup steps, daily use and troubleshooting, written with the
 user's actual computer name, device name and hotkeys."""
 import tkinter as tk
+import webbrowser
 from tkinter import ttk
 
 from . import i18n, keymap, theme
 from .i18n import t
+
+MORE_FROM_AUTHOR_URL = "https://cubearcade.net"
 
 
 def guide_sections(*, pc: str, device: str, hotkey: str, toggle: str,
@@ -131,7 +134,18 @@ class GuideWindow:
                     text = text.replace(" ", "\u00a0")
                 ttk.Label(row, text=text, wraplength=wrap,
                           justify="left").pack(side="left", anchor="w")
-        ttk.Button(f, text=t("ok"), command=w.destroy).pack(anchor="e", pady=(px(22), 0))
+        ttk.Separator(f).pack(fill="x", pady=(px(22), px(14)))
+        footer = ttk.Frame(f)
+        footer.pack(fill="x")
+        more = ttk.Frame(footer)
+        more.pack(side="left", anchor="w")
+        ttk.Label(more, text=t("more_from_author"), style="Muted.TLabel").pack(anchor="w")
+        link = ttk.Label(more, text=t("more_from_author_link"), style="AccentLink.TLabel", cursor="hand2")
+        link.pack(anchor="w")
+        link.bind("<Button-1>", lambda e: webbrowser.open(MORE_FROM_AUTHOR_URL))
+        link.bind("<Enter>", lambda e: link.config(style="AccentLinkHover.TLabel"))
+        link.bind("<Leave>", lambda e: link.config(style="AccentLink.TLabel"))
+        ttk.Button(footer, text=t("ok"), command=w.destroy).pack(side="right", padx=(px(16), 0))
         w.bind("<Escape>", lambda e: w.destroy())
         th.dark_title_bar(w)
         # open next to the main window

@@ -32,6 +32,8 @@ STRINGS = {
         "hint_edge": "，或滑鼠往{edge}推出螢幕",
         "window_caption": "選這個視窗就切過去",
         "ok": "知道了",
+        "more_from_author": "作者的其他作品",
+        "more_from_author_link": "Cube Arcade · Minecraft 開房連線平台",
     },
     "en": {
         "title": "KM Share",
@@ -63,6 +65,8 @@ STRINGS = {
         "hint_edge": ", or push the mouse off the {edge} edge",
         "window_caption": "Pick this window to switch over",
         "ok": "Got it",
+        "more_from_author": "More from the author",
+        "more_from_author_link": "Cube Arcade · Minecraft room hosting",
     },
 }
 

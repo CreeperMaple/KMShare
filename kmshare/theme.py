@@ -46,6 +46,8 @@ class Theme:
         s.configure("Heading.TLabel", font=self.heading)
         s.configure("Link.TLabel", foreground=MUTED, font=self.small)
         s.configure("LinkHover.TLabel", foreground=ACCENT, font=self.small)
+        s.configure("AccentLink.TLabel", foreground=ACCENT, font=self.small)
+        s.configure("AccentLinkHover.TLabel", foreground=TEXT, font=self.small)
         s.configure("Panel.TLabel", background=PANEL)
         s.configure("PanelMuted.TLabel", background=PANEL, foreground=MUTED, font=self.small)
         s.configure("Hero.TLabel", background=PANEL, font=self.hero)

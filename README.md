@@ -71,6 +71,13 @@ python -m pytest tests
 - `spikes/`：一開始的可行性測試（可刪）
 - 設計文件：`docs/specs/2026-12-09-pc-ipad-input-sharing-design.md`
 
+## 作者的其他作品
+
+### [Cube Arcade](https://cubearcade.net)
+
+Minecraft 基岩版、Java 版的開房連線與玩家社群平台，提供 Windows 和 Android 版；iPhone、iPad 可以把網站加入主畫面使用。
+→ [官網](https://cubearcade.net) · [下載](https://github.com/CreeperMaple/cubearcade-releases)
+
 ## 授權
 
 [MIT](LICENSE)：可以自由使用、修改和再發布，請保留版權聲明。程式照現狀提供，不附任何保證。
