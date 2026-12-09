@@ -1,11 +1,20 @@
+**中文** | [English](README.en.md)
+
 # 鍵鼠共享（KMShare）
 
 用接在 Windows 電腦上的鍵盤滑鼠，同時操作 iPad。不需要額外硬體：程式讓 Windows 透過藍牙扮演一組「藍牙鍵盤+滑鼠」給 iPad。
 
+<h2 align="center">
+  <a href="https://github.com/CreeperMaple/KMShare/releases/latest/download/KMShare.exe">⬇ 下載 KMShare.exe</a>
+</h2>
+<p align="center">Windows 10 / 11 · 雙擊即可使用，不需要安裝 Python · <a href="https://github.com/CreeperMaple/KMShare/releases">所有版本</a></p>
+
+> exe 沒有數位簽章，第一次打開若出現「Windows 已保護您的電腦」，按「其他資訊 → 仍要執行」。
+
 ## 使用
 
 1. 打開 Windows 藍牙。
-2. 到 [Releases](https://github.com/CreeperMaple/KMShare/releases/latest) 下載 `KMShare.exe` 雙擊執行（不需要安裝 Python），或從原始碼執行 `KMShare.pyw`（需要 Python 3.10 和 `requirements.txt` 的套件）。
+2. 雙擊下載的 `KMShare.exe`。也可以從原始碼執行 `KMShare.pyw`（需要 Python 3.10 和 `requirements.txt` 的套件）。
 3. 第一次使用：iPad「設定 > 藍牙」點選這台電腦的名稱配對。之後開程式就會自動連上。
 4. 切到 iPad：`Alt+Tab` 選「iPad」（就像切到其他視窗；工作列上也有「iPad」可以點），
    或滑鼠往設定的邊緣（預設右邊）推出螢幕。
@@ -56,5 +65,6 @@ python -m pytest tests
 - `kmshare/ble_hid.py`：BLE HID 周邊與 report 發送
 - `kmshare/ipad_window.py`：Alt+Tab 裡的「iPad」視窗、焦點交接
 - `kmshare/app.py`：tkinter 視窗
+- `kmshare/i18n.py`：介面的中英文文字
 - `spikes/`：一開始的可行性測試（可刪）
 - 設計文件：`docs/specs/2026-12-09-pc-ipad-input-sharing-design.md`
